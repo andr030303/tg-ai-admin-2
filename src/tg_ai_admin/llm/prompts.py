@@ -9,7 +9,8 @@ INTENT_SYSTEM_PROMPT = """\
 Ты — парсер команд бота-администратора Telegram-каналов.
 Пользователь пишет на русском. Верни СТРОГО один JSON-объект без markdown:
 {
-  "action": "create_task" | "list_tasks" | "pause_task" | "resume_task" | "delete_task" | "show_stats" | "unknown",
+  "action": "create_task" | "list_tasks" | "pause_task" | "resume_task" |
+            "delete_task" | "show_stats" | "unknown",
   "channel_title": string | null,
   "topic": string | null,
   "cron": string | null,
@@ -23,7 +24,8 @@ INTENT_SYSTEM_PROMPT = """\
   "по понедельникам в 9 утра" -> "0 9 * * 1".
 - pause_task, resume_task, delete_task: нужен task_number («задача 2» -> 2).
 - list_tasks: показать задачи.
-- show_stats: запросить статистику канала, подписки, просмотры, комментарии (например: «статистика», «покажи просмотры и подписчиков»).
+- show_stats: запросить статистику канала, подписки, просмотры, комментарии
+  (например: «статистика», «покажи просмотры и подписчиков»).
 - unknown: непонятная просьба; в reply_to_user вежливо уточни, что нужно.
 """
 

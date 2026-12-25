@@ -114,7 +114,8 @@ class Repository:
         """Вернуть каналы только этого пользователя."""
         db = self._db()
         cursor = await db.execute(
-            "SELECT chat_id, owner_user_id, title, subscribers_count, total_views, total_comments FROM channels "
+            "SELECT chat_id, owner_user_id, title, subscribers_count, "
+            "total_views, total_comments FROM channels "
             "WHERE owner_user_id = ? ORDER BY title",
             (owner_user_id,),
         )

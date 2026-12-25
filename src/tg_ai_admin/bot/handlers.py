@@ -78,7 +78,9 @@ async def on_start(message: Message) -> None:
             [
                 InlineKeyboardButton(
                     text="📊 Статистика (Mini App)",
-                    web_app=WebAppInfo(url="https://anchovy-onward-operable.ngrok-free.dev")  # Замените на ваш URL или ngrok
+                    web_app=WebAppInfo(
+                        url="https://anchovy-onward-operable.ngrok-free.dev",
+                    ),
                 )
             ]
         ]
