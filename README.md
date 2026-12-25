@@ -74,6 +74,8 @@ uv run tg-ai-admin                      # основной способ
 uv run python -m tg_ai_admin            # то же самое
 uv run tg-ai-admin --dry-run --log-level DEBUG
 uv run tg-ai-admin --env-file prod.env --db-path /data/bot.sqlite3
+uv run uvicorn tg_ai_admin.web.app:app --reload --port 8000
+./ngrok http 8000 --url https://anchovy-onward-operable.ngrok-free.dev
 ```
 
 `--dry-run` — пробный запуск: посты не отправляются в канал, а пишутся в лог. При ошибках

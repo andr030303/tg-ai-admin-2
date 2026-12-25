@@ -16,7 +16,10 @@ from aiogram.types import (
     ChatMemberBanned,
     ChatMemberLeft,
     ChatMemberUpdated,
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
     Message,
+    WebAppInfo,
 )
 
 from tg_ai_admin.bot.service import CommandService
@@ -70,7 +73,17 @@ async def on_my_chat_member(event: ChatMemberUpdated, bot: Bot, repo: Repository
 @router.message(CommandStart(), F.chat.type == ChatType.PRIVATE)
 async def on_start(message: Message) -> None:
     """Ответить на /start."""
-    await message.answer(WELCOME_TEXT)
+    keyboard = InlineKeyboardMarkup(
+        inline_keyboard=[
+            [
+                InlineKeyboardButton(
+                    text="📊 Статистика (Mini App)",
+                    web_app=WebAppInfo(url="https://anchovy-onward-operable.ngrok-free.dev")  # Замените на ваш URL или ngrok
+                )
+            ]
+        ]
+    )
+    await message.answer(WELCOME_TEXT, reply_markup=keyboard)
 
 
 @router.message(F.chat.type == ChatType.PRIVATE, F.text)

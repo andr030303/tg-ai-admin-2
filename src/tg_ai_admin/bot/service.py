@@ -70,6 +70,8 @@ class CommandService:
             return await self.create_task(user_id, channels, command)
         if command.action == Action.LIST_TASKS:
             return await self.list_tasks(user_id)
+        if command.action == Action.SHOW_STATS:
+            return await self.show_stats(user_id)
         if command.action == Action.PAUSE_TASK and command.task_number is not None:
             return await self.set_active(user_id, command.task_number, False)
         if command.action == Action.RESUME_TASK and command.task_number is not None:
@@ -116,6 +118,22 @@ class CommandService:
             return "У вас пока нет задач."
         lines = [format_task(task) for task in tasks]
         return "Ваши задачи:\n" + "\n".join(lines)
+
+    async def show_stats(self, user_id: int) -> str:
+        """Показать статистику каналов пользователя."""
+        channels = await self.repo.get_channels(user_id)
+        if len(channels) == 0:
+            return NO_CHANNELS_TEXT
+
+        lines = ["📊 Статистика ваших каналов:\n"]
+        for ch in channels:
+            lines.append(
+                f"📢 «{ch.title}»\n"
+                f" • Подписчиков: {ch.subscribers_count}\n"
+                f" • Просмотров: {ch.total_views}\n"
+                f" • Комментариев: {ch.total_comments}\n"
+            )
+        return "\n".join(lines)
 
     async def set_active(self, user_id: int, number: int, active: bool) -> str:
         """Поставить задачу на паузу или возобновить."""

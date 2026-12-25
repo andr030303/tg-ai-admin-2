@@ -12,6 +12,9 @@ class Channel:
     chat_id: int
     owner_user_id: int
     title: str
+    subscribers_count: int = 0
+    total_views: int = 0
+    total_comments: int = 0
 
 
 @dataclass

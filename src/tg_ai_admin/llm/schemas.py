@@ -18,6 +18,7 @@ class Action(StrEnum):
     PAUSE_TASK = "pause_task"
     RESUME_TASK = "resume_task"
     DELETE_TASK = "delete_task"
+    SHOW_STATS = "show_stats"
     UNKNOWN = "unknown"
 
 

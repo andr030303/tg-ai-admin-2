@@ -16,6 +16,9 @@ CREATE TABLE IF NOT EXISTS channels (
     chat_id INTEGER NOT NULL,
     owner_user_id INTEGER NOT NULL,
     title TEXT NOT NULL,
+    subscribers_count INTEGER NOT NULL DEFAULT 0,
+    total_views INTEGER NOT NULL DEFAULT 0,
+    total_comments INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (chat_id, owner_user_id)
 );
 CREATE TABLE IF NOT EXISTS tasks (
@@ -111,12 +114,12 @@ class Repository:
         """Вернуть каналы только этого пользователя."""
         db = self._db()
         cursor = await db.execute(
-            "SELECT chat_id, owner_user_id, title FROM channels "
+            "SELECT chat_id, owner_user_id, title, subscribers_count, total_views, total_comments FROM channels "
             "WHERE owner_user_id = ? ORDER BY title",
             (owner_user_id,),
         )
         rows = await cursor.fetchall()
-        return [Channel(row[0], row[1], row[2]) for row in rows]
+        return [Channel(row[0], row[1], row[2], row[3], row[4], row[5]) for row in rows]
 
     # ---------------------------------------------------------------- задачи
 
